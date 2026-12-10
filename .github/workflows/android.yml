@@ -51,7 +51,17 @@ jobs:
       - name: Build Telegram APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace :TMessagesProj_App:assembleAfatRelease
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace --info :TMessagesProj_App:assembleAfatRelease 2>&1 | tee build.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Telegram-build-log
+          path: build.log
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
