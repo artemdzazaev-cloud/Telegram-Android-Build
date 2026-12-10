@@ -18,8 +18,14 @@ jobs:
         with:
           repository: DrKLO/Telegram
           ref: 4a0740d
-          submodules: recursive
           fetch-depth: 1
+          submodules: false
+
+      - name: Download Telegram submodules
+        run: |
+          git config --global http.version HTTP/1.1
+          git submodule sync --recursive
+          git -c submodule.fetchJobs=1 submodule update --init --recursive --depth 1
 
       - name: Set up Java
         uses: actions/setup-java@v4
